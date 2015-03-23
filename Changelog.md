@@ -1,5 +1,5 @@
 # 3.6.0.0
-2015/01/08 @[revision 319](efb48aa545830396d682f13a7dd9e81598b73ed9)
+2015/01/08 efb48aa545830396d682f13a7dd9e81598b73ed9
   * Apply ISO4217 amendment 159: deprecate `LTL` and change `CVE`
   * support for currencies without symbols
   * fix issue #28 by overloading `Money.Parse()`
