@@ -5,4 +5,4 @@ Implementation of the Money Value Object to support representing moneys in the c
 * [[Exchange Quick-Start|ExchangeQuickStart ]]
 * [[Exchange|Exchange]]
 * [[FAQ|FAQ]]
-* [[Contribute||Contribute]]
+* [[Contribute|Contribute]]
