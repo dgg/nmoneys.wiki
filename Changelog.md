@@ -1,3 +1,10 @@
+# 4.0.0.0
+2015/04/21 8118e4b2f3c959c530a4ad12400fc32cebc9db16
+  * Migrate all project to .NET 4.0
+  * change group separator to `SEK` according to http://sv.wikipedia.org/wiki/Tusentalsavgränsare
+  * fix issue #30 by using `ConcurrentDictionary` for internal caches
+  * fix issue #31
+
 # 3.6.0.0
 2015/01/08 efb48aa545830396d682f13a7dd9e81598b73ed9
   * Apply ISO4217 amendment 159: deprecate `LTL` and change `CVE`
