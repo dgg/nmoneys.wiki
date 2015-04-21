@@ -1,6 +1,6 @@
 # Target Platform
 
-_NMoneys_ is a .Net library. It is developed in C# in Visual Studio 2010 targeting the 3.5 version of the framework.
+_NMoneys_ is a .Net library. It is developed in C# in Visual Studio targeting the 4.0 version of the framework.
 In theory, it should run in every platform that supports the .Net Framework as it is "pure" .Net (no explicit Interop, P/Invoke or OS function calls). But we expect the community of users to tell us in which platform they use the library and whether they are experiencing problems or not.
 
 # Build sources
@@ -15,13 +15,13 @@ and the built binary and XML documentation can be copied from
 `path_to_source_code\release` into the folder that contains dependencies for your solution.
 
 # Get the binaries
-Latest binaries can be downloaded from [Bintray](https://bintray.com/danielgonnet/nMoneys/bin/view).
+Latest binaries can be downloaded from [Releases](https://github.com/dgg/nmoneys/releases/latest).
 
 For [NuGet](http://nuget.org/) users, the [NMoneys package](http://nuget.org/List/Packages/NMoneys) is available in the official live feed.
 
 ![NMoneys Nuget](https://raw.githubusercontent.com/dgg/nmoneys/wiki/NMoneys_NuGet.png)
 
-Older versions of the library are available from the [Downloads](http://code.google.com/p/nmoneys/downloads/list) section within the project's website.
+Older versions of the library are available from the [Bintray](https://bintray.com/danielgonnet/nMoneys/bin/view) and even older versions are available can be downloaded from [Google Code](http://code.google.com/p/nmoneys/downloads/list) (until it closes for good).
 
 For .NET developers that make use of Ruby tools, you are out of luck; the gem will no longer be updated.
 
@@ -30,7 +30,7 @@ I took the decision of not strong-naming my assembly by default, as I think it c
 
 In quite a few years of .NET development I have been able to dodge the need to strong name my assemblies; I suggest you do the same.
 
-However, I see edge cases in which this decission might be preventing a limited number of users to use the library. For those unlucky few that have to live in strongly-namef land, signed versions of `NMoneys.dll` will be available from the binaries repository in [Bintray](https://bintray.com/danielgonnet/nMoneys/bin/view)
+However, I see edge cases in which this decission might be preventing a limited number of users to use the library. For those unlucky few that have to live in strongly-named land, signed versions of `NMoneys.dll` will be available from the binaries repository in [Releases](https://github.com/dgg/nmoneys/releases/latest)
 
 If you want to build a strongly-named version of the assembly from source, invoke:
 
