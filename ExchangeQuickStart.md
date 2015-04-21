@@ -7,7 +7,8 @@ _NMoneys.Exchange_ targets the same platforms as _NMoneys_, that is, the .Net fr
 Building the library is as simple as building _NMoneys_. In fact the same build creates the deployable artifacts for both projects. For more details refer to the corresponding [developer quickstart section](DeveloperQuickStart#Build_sources.md).
 
 # Get the binaries #
-As with _NMoneys_, latest binaries can be downloaded from the [Downloads](Downloads.md) section within the project's website.
+As with _NMoneys_, latest binaries can be downloaded from the [Releases](https://github.com/dgg/nmoneys/releases/latest) section within the project's website.
+
 For [NuGet](http://nuget.org/) users, the [NMoneys.Exchange package](http://nuget.org/List/Packages/NMoneys.Exchange) is available in the official live feed.
 
 ![NMoneysExchange NuGet](https://raw.githubusercontent.com/dgg/nmoneys/wiki/NMoneysExchange_NuGet.png)
