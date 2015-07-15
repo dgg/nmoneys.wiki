@@ -1,3 +1,11 @@
+# 4.1.0.0
+2015/07/15 87b25393b97f3784d4b123c7e3bdeb117f7ccf5f
+  * Apply ISO4217 amendment 160: change name of `HRK` and `RON` 
+  * refactor build process to be share common with CI/CD server
+  * Update version of _NuGet_
+  * Update version of _psake_
+  * Update version of _NUnit_
+
 # 4.0.0.0
 2015/04/21 8118e4b2f3c959c530a4ad12400fc32cebc9db16
   * Migrate all project to .NET 4.0
