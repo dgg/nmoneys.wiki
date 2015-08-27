@@ -19,7 +19,7 @@ Latest binaries can be downloaded from [Releases](https://github.com/dgg/nmoneys
 
 For [NuGet](http://nuget.org/) users, the [NMoneys package](http://nuget.org/List/Packages/NMoneys) is available in the official live feed.
 
-![NMoneys Nuget](https://raw.githubusercontent.com/dgg/nmoneys/wiki/NMoneys_NuGet.png)
+![NMoneys Nuget](img/NMoneys_NuGet.png)
 
 Older versions of the library are available from the [Bintray](https://bintray.com/danielgonnet/nMoneys/bin/view) and even older versions are available can be downloaded from [Google Code](http://code.google.com/p/nmoneys/downloads/list) (until it closes for good).
 
