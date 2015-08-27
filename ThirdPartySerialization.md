@@ -88,7 +88,7 @@ Due to the functional style of configuration, no other default currency can be s
 
 ## RavenDB
 
-![NMoneys RavenDB Nuget](https://raw.githubusercontent.com/dgg/nmoneys/wiki/NMoneys_RavenDB_Nuget.png)
+![NMoneys RavenDB Nuget](img/NMoneys_RavenDB_Nuget.png)
 
 _RavenDB_ uses its own "internalized" version of _Json.NET_ under its own namespace. The very same converters (`CanonicalMoneyConverter`, `DefaultMoneyConverter` and `NumericalMoneyConverter`) are included in the package and their usage is exactly the same.
 
