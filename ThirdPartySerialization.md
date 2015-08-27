@@ -98,3 +98,44 @@ The only difference occurs when configuring the converters, as serialization hap
 var store = new DocumentStore() { /* initialize the store */ };
 store.Conventions.CustomizeJsonSerializer = serializer => serializer.Converters.Add(new DefaultMoneyConverter());
 ```
+
+## MongoDB (legacy)
+
+![NMoneys MongoDB (legacy) Nuget](img/NMoneys_MongoDBLegacy_Nuget.png)
+
+Once the package is installed, there are available two custom serializers:
+
+  * `CanonicalMoneySerializer`
+  * `DefaultMoneySerializer`
+
+In order to use a custom serializer, the serialization components of MongoDB need to be configured as per _Json.NET_ configuration instructions:
+
+  * [Specifying the Serializer](http://mongodb.github.io/mongo-csharp-driver/1.10/serialization/#specifying-the-serializer) using initialization code.
+
+Default BSON serialization chooses to represent decimals as strings, instead of numbers.
+In order to maintain homogeneity with other platforms, a numeric representation has been chosen for amounts.
+If that choice causes errors due to the lack of accuracy of double, feel free to change the code of the serializers or let us know so that we can program hooks to control such representation.
+  
+### CanonicalMoneySerializer
+
+This serializer processes the same input/output as the built-in JSON serialization of the library when using the built-in `DataContractJsonSerializer`: an _Amount_ numeric property and a _Currency_ object with a three-letter code (by default) _IsoCode_ property.
+
+Property casing must be configured outside this serializer, for example, using a convention such as `CamelCaseElementNameConvention`.
+
+The currency code enumeration is always represented as a string, regardless of the configured representation of other enumerations (the default being numeric).
+
+``` json
+{"Amount" : 123.4, "Currency" : {"IsoCode" : "XXX"}}
+{"amount" : 123.4, "currency" : {"isoCode" : "XXX"}}
+```
+
+### DefaultMoneySerializer
+
+This serializer produces a standard representation of a monetary quantity: an _Amount_ numeric property and a _Currency_ code that can be serialized either as a number (the default) or as a string (using, for example, representation of `BsonType.String` for `EnumRepresentationConvention`).
+
+Property casing must be configured outside this serializer, for example, using a convention such as `CamelCaseElementNameConvention`.
+
+``` json
+{"Amount" : 123.4, "Currency" : "XXX"}
+{"amount" : 123.4, "currency" : 999}
+```
