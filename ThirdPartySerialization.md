@@ -6,7 +6,7 @@ Serialization for third party libraries (those not included in the .NET framewor
 
 ## Json.NET
 
-![NMoneys JsonNET Nuget](https://raw.githubusercontent.com/dgg/nmoneys/wiki/NMoneys_JsonNET_Nuget.png)
+![NMoneys JsonNET Nuget](img/NMoneys_JsonNET_Nuget.png)
 
 Once the package is installed, there are available three custom converters
 
@@ -48,7 +48,7 @@ This converter is a deserializer designed to provide some limited support to leg
 
 ## ServiceStack
 
-![NMoneys ServiceStack Nuget](https://raw.githubusercontent.com/dgg/nmoneys/wiki/NMoneys_ServiceStack_Nuget.png)
+![NMoneys ServiceStack Nuget](img/NMoneys_ServiceStack_Nuget.png)
 
 _ServiceStack_ follows a completely different configuration model than _Json.NET_. In order to customize how a type needs to be serialized/deserialized a pair of functions is provided to the configurator, via `JsConfig<Money>.RawSerializationFx` and `JsConfig<Money>.RawDeserializationFx`.
 
