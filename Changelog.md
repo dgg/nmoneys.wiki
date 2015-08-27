@@ -1,3 +1,9 @@
+# Serialization MongoDb (csharpdriver) 1.0.0.0
+2015/08/27 a00a80dfc5187603889e6bc6c6ba691baaa3df14
+  * Include custom MongoDB serialization/de-serialization via custom serializers: `CanonicalMoneySerializer` and `DefaultMoneySerializer`
+  * include missing _.dll_ to build the package locally when no Microsoft Help SDK is installed
+  * Update version of _NuGet_
+
 # 4.1.0.0
 2015/07/15 87b25393b97f3784d4b123c7e3bdeb117f7ccf5f
   * Apply ISO4217 amendment 160: change name of `HRK` and `RON` 
