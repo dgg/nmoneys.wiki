@@ -11,7 +11,7 @@ As with _NMoneys_, latest binaries can be downloaded from the [Releases](https:/
 
 For [NuGet](http://nuget.org/) users, the [NMoneys.Exchange package](http://nuget.org/List/Packages/NMoneys.Exchange) is available in the official live feed.
 
-![NMoneysExchange NuGet](https://raw.githubusercontent.com/dgg/nmoneys/wiki/NMoneysExchange_NuGet.png)
+![NMoneysExchange NuGet](img/NMoneysExchange_NuGet.png)
 
 For .NET developers that make use of Ruby tools, you are out of luck; the gem will no longer be updated.
 
