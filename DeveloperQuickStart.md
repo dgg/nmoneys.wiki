@@ -5,13 +5,13 @@ In theory, it should run in every platform that supports the .Net Framework as i
 
 # Build sources
 
-Building the library is as simple as getting the latest source code from the trunk of the repository and from a powershell prompt that contains .Net framework _MsBuild.exe_ in the path, invoke:
+Building the library is as simple as getting the latest source code from the repository and from a _Powershell_ prompt that contains .Net framework _MsBuild.exe_ in the path, invoke:
 
 ``` console
 path_to_source_code\build.ps1
 ```
 
-and the built binary and XML documentation can be copied from
+and the built binaries and XML documentation can be copied from
 `path_to_source_code\release` into the folder that contains dependencies for your solution.
 
 # Get the binaries
