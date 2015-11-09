@@ -1,5 +1,5 @@
 # NMoney's Vision #
-_NMoneys_ has a simple vision: providing a .Net implementation of the Money Value Object that abides to the ISO 4417 specification.
+_NMoneys_ has a simple vision: providing a .Net implementation of the Money Value Object that abides to the ISO 4217 specification.
 
 Converting monetary quantities from one currency into another was not in this vision. It still isn't and probably ever will. But some people demanded such features. And if it is helpful and reasonable I went and tried a couple of things and...
 
