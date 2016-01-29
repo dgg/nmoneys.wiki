@@ -139,3 +139,15 @@ Property casing must be configured outside this serializer, for example, using a
 {"Amount" : 123.4, "Currency" : "XXX"}
 {"amount" : 123.4, "currency" : 999}
 ```
+
+## Entity Framework
+![NMoneys Entity Framework Nuget](img/NMoneys_EntityFramework_Nuget.png)
+
+[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.entity_framework.svg)](https://badge.fury.io/nu/nmoneys.serialization.entity_framework)
+
+Although not strictly true, one can consider persistence using _Entity Framework_ a sort of serialization.
+Once the package has been installed, entities that contain monetary quantities can use the type `MonetaryQuantity` for those properties storing moneys.
+
+Once entities are sorted out, the method '.Configure()' from `MonetaryQuantityCanonicalConfigurator` (or the `.ConfigureMonetaryQuantity()` extension method) can be used to configure the complex type and its canonical storage.
+
+By default, currencies are stored as three-characters-long fixed length strings and amounts stored as the usual numeric(19, 4). If such canonical storage needs to be modified, the source code of the class can be easily changed.
