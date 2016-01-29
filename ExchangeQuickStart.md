@@ -13,6 +13,8 @@ For [NuGet](http://nuget.org/) users, the [NMoneys.Exchange package](http://nuge
 
 ![NMoneysExchange NuGet](img/NMoneysExchange_NuGet.png)
 
+[![NuGet version](https://badge.fury.io/nu/nmoneys.exchange.svg)](https://www.nuget.org/packages/nmoneys.exchange)
+
 For .NET developers that make use of Ruby tools, you are out of luck; the gem will no longer be updated.
 
 # Use the Library #

@@ -8,6 +8,8 @@ Serialization for third party libraries (those not included in the .NET framewor
 
 ![NMoneys JsonNET Nuget](img/NMoneys_JsonNET_Nuget.png)
 
+[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.json_net.svg)](https://www.nuget.org/packages/nmoneys.serialization.json_net)
+
 Once the package is installed, there are available three custom converters
 
   * `CanonicalMoneyConverter`
@@ -50,6 +52,8 @@ This converter is a deserializer designed to provide some limited support to leg
 
 ![NMoneys ServiceStack Nuget](img/NMoneys_ServiceStack_Nuget.png)
 
+[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.service_stack.svg)](https://www.nuget.org/packages/nmoneys.serialization.service_stack)
+
 _ServiceStack_ follows a completely different configuration model than _Json.NET_. In order to customize how a type needs to be serialized/deserialized a pair of functions is provided to the configurator, via `JsConfig<Money>.RawSerializationFx` and `JsConfig<Money>.RawDeserializationFx`.
 
 The functions that can be provided are the ones defined in the static `.Serialize()` and `.Deserialize()` methods in the following classes:
@@ -90,6 +94,8 @@ Due to the functional style of configuration, no other default currency can be s
 
 ![NMoneys RavenDB Nuget](img/NMoneys_RavenDB_Nuget.png)
 
+[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.raven_db.svg)](https://www.nuget.org/packages/nmoneys.serialization.raven_db)
+
 _RavenDB_ uses its own "internalized" version of _Json.NET_ under its own namespace. The very same converters (`CanonicalMoneyConverter`, `DefaultMoneyConverter` and `NumericalMoneyConverter`) are included in the package and their usage is exactly the same.
 
 The only difference occurs when configuring the converters, as serialization happens not by invoking a method on `JsonConvert`. In order to use any of the provided converters, they can be added to the `.Converters` collection from the `JsonSerializer` instance configurable via the `docStoreInstance.Conventions.CustomizeJsonSerializer` delegate. For instance:
@@ -102,6 +108,8 @@ store.Conventions.CustomizeJsonSerializer = serializer => serializer.Converters.
 ## MongoDB (legacy)
 
 ![NMoneys MongoDB (legacy) Nuget](img/NMoneys_MongoDBLegacy_Nuget.png)
+
+[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.mongo_db.mongocsharpdriver.svg)](https://www.nuget.org/packages/nmoneys.serialization.mongo_db.mongocsharpdriver)
 
 Once the package is installed, there are available two custom serializers:
 
@@ -143,7 +151,7 @@ Property casing must be configured outside this serializer, for example, using a
 ## Entity Framework
 ![NMoneys Entity Framework Nuget](img/NMoneys_EntityFramework_Nuget.png)
 
-[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.entity_framework.svg)](https://badge.fury.io/nu/nmoneys.serialization.entity_framework)
+[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.entity_framework.svg)](https://www.nuget.org/packages/nmoneys.serialization.entity_framework)
 
 Although not strictly true, one can consider persistence using _Entity Framework_ a sort of serialization.
 Once the package has been installed, entities that contain monetary quantities can use the type `MonetaryQuantity` for those properties storing moneys.
