@@ -1,3 +1,16 @@
+# 4.4.0.0
+  * Apply ISO4217 amendment 161: Add `BYN`
+  * Reconcile currencies `AZN`, `ETB` , `BAM`, `BTN`, `BZD`, `JMD`, `TTD`, `ZAR`, `XDR`, `ARS`, `BOB`, `CLP`, `COP`, `CRC`, `CUP`, `HNL`, `NIO`, `PAB`, `PEN`, `PYG` with globalization information
+  * Reconcile currencies `UYU`, `VEF`, `PHP`, `CDF`, `XAF`, `HTG`, `HRK`, `IDR`, `GEL`, `KZT`, `LAK`, `MKD`, `MNT`, `BND`, `MYR`, `MMK`, `NOK`, `AFN`, `BRL`, `MDL`, `RUB`, `RWF`, `LKR`, `ALL`, `SEK`, `KES`, `ERN`, `BWP`, `UZS`, `XDR` with globalization information
+
+# 4.3.0.0
+2016/06/22 014503f54462d24340ff0f94895ff1971775c806
+  * Add `Currency.Code.Parse(str, default)`
+
+# 4.2.0.0
+2016/03/15 426afd82e6e172e49c5792b981366a594e339738
+  * Apply ISO4217 amendment 162: change name of `MWK`, `PEN` and `VEF`
+
 # Serialization MongoDb (csharpdriver) 1.0.0.0
 2015/08/27 a00a80dfc5187603889e6bc6c6ba691baaa3df14
   * Include custom MongoDB serialization/de-serialization via custom serializers: `CanonicalMoneySerializer` and `DefaultMoneySerializer`
