@@ -1,4 +1,5 @@
 # 4.4.0.0
+2016/07/11 73619199cf35cf1e47f7b2612caaef9cd85294ff
   * Apply ISO4217 amendment 161: Add `BYN`
   * Reconcile currencies `AZN`, `ETB` , `BAM`, `BTN`, `BZD`, `JMD`, `TTD`, `ZAR`, `XDR`, `ARS`, `BOB`, `CLP`, `COP`, `CRC`, `CUP`, `HNL`, `NIO`, `PAB`, `PEN`, `PYG` with globalization information
   * Reconcile currencies `UYU`, `VEF`, `PHP`, `CDF`, `XAF`, `HTG`, `HRK`, `IDR`, `GEL`, `KZT`, `LAK`, `MKD`, `MNT`, `BND`, `MYR`, `MMK`, `NOK`, `AFN`, `BRL`, `MDL`, `RUB`, `RWF`, `LKR`, `ALL`, `SEK`, `KES`, `ERN`, `BWP`, `UZS`, `XDR` with globalization information
