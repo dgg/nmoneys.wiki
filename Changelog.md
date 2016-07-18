@@ -1,3 +1,7 @@
+# 4.4.1.0
+2016/07/18 868bd2284a75783f7d2d09a29c46a9dcde5ca703
+  * Solve issue with wrong type when binary serializing `Money` instances
+
 # 4.4.0.0
 2016/07/11 73619199cf35cf1e47f7b2612caaef9cd85294ff
   * Apply ISO4217 amendment 161: Add `BYN`
