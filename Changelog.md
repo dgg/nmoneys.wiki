@@ -1,3 +1,9 @@
+# 4.5.0.0 and _Exchange_ 3.1.0.0
+2016/07/20 bd6988d536732426e884a74b81a486a29ff75f44
+* Decorate public pure methods with `[Pure]`
+* Migrate tests and tooling to NUnit 3
+* Update _NuGet_
+
 # 4.4.1.0
 2016/07/18 868bd2284a75783f7d2d09a29c46a9dcde5ca703
   * Solve issue with wrong type when binary serializing `Money` instances
