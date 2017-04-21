@@ -1,5 +1,12 @@
 # Serialization Considerations #
 
+<blockquote> 
+<strong>NOTE</strong>: 
+
+All sorts of custom serialization has been removed from the _netstandard_ library.
+
+Everything below refers only to the _net_ framework library.
+</blockquote>
 
 ## Objectives ##
 As much as possible, we want both `Currency` and `Money` to be serialized. I definitely see scenarios where I serialize those objects, therefore I add support for serialization.
