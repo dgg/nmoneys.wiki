@@ -1,3 +1,14 @@
+# 5.00.0 and _Exchange_ 4.0.0.0
+2017/04/21 2e4984696a40cc501b57c33d2aa2ccc96b09674f
+* Include netstandard1.3 libraries for _NMoneys_ and _NMoneys.Exchange_
+ * **Breaking change**: methods that previously threw `InvalidEnumArgumentException` now throw `ArgumentException` to align both runtimes
+* Migrate tests and tooling to _NUnit 3.6.1_
+* Update _NuGet_ and _PSake_
+
+Netstandard library supports all features that were available in the "classic" .NET framework version minus:
+ * Custom serialization
+ * `ICloneable` is not implemented
+
 # 4.5.0.0 and _Exchange_ 3.1.0.0
 2016/07/20 bd6988d536732426e884a74b81a486a29ff75f44
 * Decorate public pure methods with `[Pure]`
