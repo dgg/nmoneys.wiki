@@ -5,7 +5,7 @@ In theory, it should run in every platform that supports the .Net Framework as i
 
 # Build sources
 
-Building the library is as simple as getting the latest source code from the repository and from a _Powershell_ prompt that contains .Net framework _MsBuild.exe_ in the path, invoke:
+Building the library is as simple as getting the latest source code from the repository and from a _Powershell_ prompt that contains (a _netcore_-able version of) .Net framework _MsBuild.exe_ in the path, invoke:
 
 ``` console
 path_to_source_code\build.ps1
