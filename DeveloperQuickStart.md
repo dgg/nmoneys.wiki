@@ -40,7 +40,7 @@ If you want to build a strongly-named version of the assembly from source, invok
 path_to_source_code\build.ps1 -task Sign
 ```
 
-and a strongly-named version of `NMoneys.dll` will be available in `path_to_source_code\release\signed`.
+and a strongly-named version of `NMoneys.dll` will be available in `path_to_source_code\release\signed\net` and `path_to_source_code\release\signed\netstandard`.
 
 # Use the Library
 
