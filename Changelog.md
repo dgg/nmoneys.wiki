@@ -1,4 +1,15 @@
-# 5.00.0 and _Exchange_ 4.0.0.0
+# 5.1.0.0
+2017/06/14 dc87a744c5896fa48c0cad6caf255338e96fe1a0
+* Add operations to make change:
+  * `.CountWaysToMakeChange()`
+  * `.MakeChange()`
+  * `.MakeOptimalChange()`
+
+* Amendment 163:
+  * change name for `AZN`, `KMF`, `GNF` and `LAK`
+  * change currency short form for `UYI`
+
+# 5.0.0.0 and _Exchange_ 4.0.0.0
 2017/04/21 2e4984696a40cc501b57c33d2aa2ccc96b09674f
 * Include netstandard1.3 libraries for _NMoneys_ and _NMoneys.Exchange_
  * **Breaking change**: methods that previously threw `InvalidEnumArgumentException` now throw `ArgumentException` to align both runtimes
