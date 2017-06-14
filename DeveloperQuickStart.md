@@ -159,6 +159,47 @@ var anotherFoemmelsConundrumSolution = .05m.Usd().Allocate(new RatioCollection(.
 // anotherFoemmelsConundrumSolution --> < $0.01, $0.04 >
 ```
 
+### Make Change
+Change can be made for a `Money` instance given a set of currency denominations (`Denomination`).
+<br/>Let's imagine we pay $1 for an article that costs ¢63. How could one get that money back?
+
+```csharp
+Money moneyBack = 1m.Usd().Minus(.37m.Usd()); // ¢63
+Denomination[] usCoins = 
+{
+	new Denomination(.25m), // quarters
+	new Denomination(.10m), // dimes
+	new Denomination(.05m), // nickels
+	new Denomination(.01m)  // pennies
+};
+uint seventyThree = moneyBack.CountWaysToMakeChange(usCoins);
+// --> 73 ways to make change of ¢63
+
+// optimal for canonical systems such as US coins
+ChangeSolution change = moneyBack.MakeChange(usCoins);
+// --> six coins: 2 quarters, 1 dime, 3 pennies
+
+OptimalChangeSolution sameChange = moneyBack.MakeOptimalChange(usCoins);
+// --> six coins as well: 2 quarters, 1 dime, 3 pennies
+```
+
+```csharp
+var nonCanonicalDenominations = new[]
+{
+	new Denomination(.25m), // quarters
+	new Denomination(.10m), // dimes
+	new Denomination(.05m), // nickels
+	new Denomination(.01m), // pennies
+	new Denomination(.21m)  // ?
+};
+// sub-optimal in this case
+ChangeSolution subOptimal = moneyBack.MakeChange(nonCanonicalDenominations);
+// --> six coins: 2 quarters, 1 dime, 3 pennies
+
+// optimal solution
+OptimalChangeSolution optimal = moneyBack.MakeOptimalChange(nonCanonicalDenominations);
+// --> three coins: 3 of .21
+```
 
 ### Formatting
 Of course a `Money` instance can be formatted in several ways:
