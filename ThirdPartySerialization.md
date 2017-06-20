@@ -105,6 +105,53 @@ var store = new DocumentStore() { /* initialize the store */ };
 store.Conventions.CustomizeJsonSerializer = serializer => serializer.Converters.Add(new DefaultMoneyConverter());
 ```
 
+## MongoDB
+
+![NMoneys MongoDB Nuget](img/NMoneys_MongoDB_Nuget.png)
+
+[![NuGet version](https://badge.fury.io/nu/nmoneys.serialization.mongo_db.svg)](https://www.nuget.org/packages/nmoneys.serialization.mongo_db)
+
+Once the package is installed, there are available two custom serializers:
+
+  * `CanonicalMoneySerializer`
+  * `DefaultMoneySerializer`
+
+In order to use a custom serializer, the serialization components of MongoDB need to be configured as per _MongoDB_ configuration instructions:
+
+  * [Specifying the Serializer](http://mongodb.github.io/mongo-csharp-driver/2.4/reference/bson/serialization/) using initialization code.
+
+Default BSON serialization chooses to represent decimals as strings, instead of numbers.
+In order to maintain homogeneity with other platforms, a numeric representation has been chosen for amounts.
+If that choice causes errors due to the lack of accuracy of double, feel free to change the code of the serializers or let us know so that we can program hooks to control such representation.
+  
+### CanonicalMoneySerializer
+
+This serializer processes the same input/output as the built-in JSON serialization of the library when using the built-in `DataContractJsonSerializer`: an _Amount_ numeric property and a _Currency_ object with a three-letter code (by default) _IsoCode_ property.
+
+> The _Amount_ property is stored using the _decimal_ [BSON Type](http://mongodb.github.io/mongo-csharp-driver/2.4/reference/bson/serialization/) as per the recommendation in the "[Model monetary data](https://docs.mongodb.com/v3.4/tutorial/model-monetary-data/)" pattern.
+
+Property casing must be configured outside this serializer, for example, using a convention such as `CamelCaseElementNameConvention`.
+
+The currency code enumeration is always represented as a string, regardless of the configured representation of other enumerations (the default being numeric).
+
+``` json
+{"Amount" : NumberDecimal("123.4"), "Currency" : {"IsoCode" : "XXX"}}
+{"amount" : NumberDecimal("123.4"), "currency" : {"isoCode" : "XXX"}}
+```
+
+### DefaultMoneySerializer
+
+This serializer produces a standard representation of a monetary quantity: an _Amount_ numeric property and a _Currency_ code that can be serialized either as a number (the default) or as a string (using, for example, representation of `BsonType.String` for `EnumRepresentationConvention`).
+
+> The _Amount_ property is stored using the _decimal_ [BSON Type](http://mongodb.github.io/mongo-csharp-driver/2.4/reference/bson/serialization/) as per the recommendation in the "[Model monetary data](https://docs.mongodb.com/v3.4/tutorial/model-monetary-data/)" pattern.
+
+Property casing must be configured outside this serializer, for example, using a convention such as `CamelCaseElementNameConvention`.
+
+``` json
+{"Amount" : NumberDecimal("123.4"), "Currency" : "XXX"}
+{"amount" : NumberDecimal("123.4"), "currency" : 999}
+```
+
 ## MongoDB (legacy)
 
 ![NMoneys MongoDB (legacy) Nuget](img/NMoneys_MongoDBLegacy_Nuget.png)
@@ -116,9 +163,9 @@ Once the package is installed, there are available two custom serializers:
   * `CanonicalMoneySerializer`
   * `DefaultMoneySerializer`
 
-In order to use a custom serializer, the serialization components of MongoDB need to be configured as per _Json.NET_ configuration instructions:
+In order to use a custom serializer, the serialization components of MongoDB need to be configured as per _MongoDB_ configuration instructions:
 
-  * [Specifying the Serializer](http://mongodb.github.io/mongo-csharp-driver/1.10/serialization/#specifying-the-serializer) using initialization code.
+  * [Specifying the Serializer](http://mongodb.github.io/mongo-csharp-driver/1.11/serialization/#specifying-the-serializer) using initialization code.
 
 Default BSON serialization chooses to represent decimals as strings, instead of numbers.
 In order to maintain homogeneity with other platforms, a numeric representation has been chosen for amounts.
@@ -127,6 +174,8 @@ If that choice causes errors due to the lack of accuracy of double, feel free to
 ### CanonicalMoneySerializer
 
 This serializer processes the same input/output as the built-in JSON serialization of the library when using the built-in `DataContractJsonSerializer`: an _Amount_ numeric property and a _Currency_ object with a three-letter code (by default) _IsoCode_ property.
+
+> The _Amount_ property is stored using the _double_ BSON Type, making it susceptible to loose data due to lack of precision. For representation purposes that would be ok, but if any arithmetic needs to be done, I would strongly recommend upgrading to a newer version of MongoDB that supports decimal arithmetic.
 
 Property casing must be configured outside this serializer, for example, using a convention such as `CamelCaseElementNameConvention`.
 
@@ -140,6 +189,8 @@ The currency code enumeration is always represented as a string, regardless of t
 ### DefaultMoneySerializer
 
 This serializer produces a standard representation of a monetary quantity: an _Amount_ numeric property and a _Currency_ code that can be serialized either as a number (the default) or as a string (using, for example, representation of `BsonType.String` for `EnumRepresentationConvention`).
+
+> The _Amount_ property is stored using the _double_ BSON Type, making it susceptible to loose data due to lack of precision. For representation purposes that would be ok, but if any arithmetic needs to be done, I would strongly recommend upgrading to a newer version of MongoDB that supports decimal arithmetic.
 
 Property casing must be configured outside this serializer, for example, using a convention such as `CamelCaseElementNameConvention`.
 
