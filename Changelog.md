@@ -1,3 +1,12 @@
+# Serialization Json_Net 4.0, Raven_DB 4.0, Mongo_DB_Legacy 2.0, Mongo_DB 2.0
+2017/06/20 f522fbe4a62ce38b02825a48e81ebe9c30e8fab4
+* Upgrade serialization packages to take a dependency on the serialization framework
+* Target-dependent dependencies:
+   * for _core_ projects, minimum library version that supports _netcore_
+   * for _classic netframework_ projects, minimum working library version
+* Remove `Nullable*Converter` from _Json_Net_ and _Raven_DB_. From now on, a `{Canonical|Default}Converter` should be able to handle nullable serialization/deserialization
+* Use new `Decimal128` type for the serialization of _Amount_ in _Mongo_DB_ instead of the risky conversion from floating point
+
 # 5.1.0.0
 2017/06/14 dc87a744c5896fa48c0cad6caf255338e96fe1a0
 * Add operations to make change:
