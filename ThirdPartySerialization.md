@@ -116,7 +116,7 @@ Once the package is installed, there are available two custom serializers:
   * `CanonicalMoneySerializer`
   * `DefaultMoneySerializer`
 
-In order to use a custom serializer, the serialization components of MongoDB need to be configured as per _MongoDB_ configuration instructions:
+In order to use a custom serializer, the serialization components of _MongoDB_ need to be configured as per _MongoDB_ configuration instructions:
 
   * [Specifying the Serializer](http://mongodb.github.io/mongo-csharp-driver/2.4/reference/bson/serialization/) using initialization code.
 
@@ -163,7 +163,7 @@ Once the package is installed, there are available two custom serializers:
   * `CanonicalMoneySerializer`
   * `DefaultMoneySerializer`
 
-In order to use a custom serializer, the serialization components of MongoDB need to be configured as per _MongoDB_ configuration instructions:
+In order to use a custom serializer, the serialization components of _MongoDB_ need to be configured as per _MongoDB_ configuration instructions:
 
   * [Specifying the Serializer](http://mongodb.github.io/mongo-csharp-driver/1.11/serialization/#specifying-the-serializer) using initialization code.
 
@@ -207,6 +207,6 @@ Property casing must be configured outside this serializer, for example, using a
 Although not strictly true, one can consider persistence using _Entity Framework_ a sort of serialization.
 Once the package has been installed, entities that contain monetary quantities can use the type `MonetaryQuantity` for those properties storing moneys.
 
-Once entities are sorted out, the method '.Configure()' from `MonetaryQuantityCanonicalConfigurator` (or the `.ConfigureMonetaryQuantity()` extension method) can be used to configure the complex type and its canonical storage.
+Once entities are sorted out, the method `.Configure()` from `MonetaryQuantityCanonicalConfigurator` (or the `.ConfigureMonetaryQuantity()` extension method) can be used to configure the complex type and its canonical storage.
 
-By default, currencies are stored as three-characters-long fixed length strings and amounts stored as the usual numeric(19, 4). If such canonical storage needs to be modified, the source code of the class can be easily changed.
+By default, currencies are stored as three-characters-long fixed length strings and amounts stored as the usual _numeric(19, 4)_. If such canonical storage needs to be modified, the source code of the class can be easily changed.
