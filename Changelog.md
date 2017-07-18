@@ -1,3 +1,8 @@
+# 5.1.1.0
+2017/07/18 9c56e298d9edf6cd3e8cb7703a5f1299a55947f0
+* Finish application of Amendment 161:
+  * Make `BYR` obsolete
+
 # Serialization Json_Net 4.0, Raven_DB 4.0, Mongo_DB_Legacy 2.0, Mongo_DB 2.0
 2017/06/20 f522fbe4a62ce38b02825a48e81ebe9c30e8fab4
 * Upgrade serialization packages to take a dependency on the serialization framework
