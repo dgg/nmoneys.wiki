@@ -1,3 +1,8 @@
+# 5.1.2.0
+2017/07/19 f40dbc4354a5e1ded08aeec1b887f278e7a8ab9d
+* Retrofit amendment 158:
+  * Make `USS` obsolete
+
 # 5.1.1.0
 2017/07/18 9c56e298d9edf6cd3e8cb7703a5f1299a55947f0
 * Finish application of Amendment 161:
