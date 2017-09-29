@@ -28,19 +28,14 @@ Older versions of the library are available from the [Bintray](https://bintray.c
 For .NET developers that make use of Ruby tools, you are out of luck; the gem will no longer be updated.
 
 ## Strong naming
-I took the decision of not strong-naming my assembly by default, as I think it causes more trouble than anything with NuGet.
+I took the decision of not strong-naming any of the assemblies, as I think strong-naming causes more trouble than anything with NuGet.<br/>
+In quite a few years of .NET development I have been able to dodge the need to strong name my assemblies; I suggest you do the same. 
 
-In quite a few years of .NET development I have been able to dodge the need to strong name my assemblies; I suggest you do the same.
+[Documentation from Microsoft](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/strong-name-signing.md#1-microsoft-strong-names-their-assemblies-should-i) suggests to revert to strong-naming only when strictly necessary and those scenarios are rare enough to not provide general support.<br/>
+However, even for those edge cases, there is a workaround: use the [StrongNamer](https://www.nuget.org/packages/StrongNamer/) Nuget package in those strong-named projects of yours that reference any of the _NMoneys_ packages.
 
-However, I see edge cases in which this decission might be preventing a limited number of users to use the library. For those unlucky few that have to live in strongly-named land, signed versions of `NMoneys.dll` will be available from the binaries repository in [Releases](https://github.com/dgg/nmoneys/releases/latest)
-
-If you want to build a strongly-named version of the assembly from source, invoke:
-
-``` console
-path_to_source_code\build.ps1 -task Sign
-```
-
-and a strongly-named version of `NMoneys.dll` will be available in `path_to_source_code\release\signed\net` and `path_to_source_code\release\signed\netstandard`.
+Binary signed versions of _NMoneys_ assemblies are **no longer** to be supplied via [Releases](https://github.com/dgg/nmoneys/releases/latest).<br/>
+A key file is still provided with the repository in case you want to build from source and sign the resulting assemblies, but the aforementioned work-around is the way to go.
 
 # Use the Library
 
