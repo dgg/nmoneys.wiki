@@ -10,7 +10,7 @@
   * Create `MRU` obsolete
 * Expose extension method `CurrencyIsoCode.Equals(public static bool Equals(CurrencyIsoCode)` to efficiently compare two currency codes
 * Reconcile a lot of currencies with newly supported information in _System.Globalization_: `ALL`, `ANG`, `AOA`, `AWG`, `BIF`, `BMD`, `BSD`, `CUC`, `CVE`, `DJF`, `FJD`, `FKP`, `GHS`, `GIP`, `GMD`, `GNF`, `GYD`, `KMF`, `KPW`, `LRD`, `MGA`, `MRO`, `MUR`, `MWK`, `MZN`, `NAD`, `PGK`, `SDB`, `SCR`, `SDG`, `SHP`, `SLL`, `SSP`, `STD`, `SRD`, `SZL`, `TOP`, `TZS`, `UGX`, `VUV`, `WST`, `XPF`
-Re-implement `NMoneys.Tools` to make detecting future changes of the information of a currency easier and more effective
+* Re-implement `NMoneys.Tools` to make detecting future changes of the information of a currency easier and more effective
 
 
 # 5.1.2.0
