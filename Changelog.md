@@ -1,3 +1,18 @@
+# 6.0.0.0
+2017/12/31 c3adbc07311830cbd3d1deb4afb2e0907e14167d
+* **Breaking change**: `.Allocate()` methods have moved from _NMoneys_ namespace to the _NMoneys.Allocations_ namespace as part of a general effort to improve the architecture of the library
+* Apply Amendment 164:
+  * Make `STD` obsolete
+  * Create `STN` obsolete
+  * Change `PHP` name
+* Apply Amendment 165:
+  * Make `MRO` obsolete
+  * Create `MRU` obsolete
+* Expose extension method `CurrencyIsoCode.Equals(public static bool Equals(CurrencyIsoCode)` to efficiently compare two currency codes
+* Reconcile a lot of currencies with newly supported information in _System.Globalization_: `ALL`, `ANG`, `AOA`, `AWG`, `BIF`, `BMD`, `BSD`, `CUC`, `CVE`, `DJF`, `FJD`, `FKP`, `GHS`, `GIP`, `GMD`, `GNF`, `GYD`, `KMF`, `KPW`, `LRD`, `MGA`, `MRO`, `MUR`, `MWK`, `MZN`, `NAD`, `PGK`, `SDB`, `SCR`, `SDG`, `SHP`, `SLL`, `SSP`, `STD`, `SRD`, `SZL`, `TOP`, `TZS`, `UGX`, `VUV`, `WST`, `XPF`
+Re-implement `NMoneys.Tools` to make detecting future changes of the information of a currency easier and more effective
+
+
 # 5.1.2.0
 2017/07/19 f40dbc4354a5e1ded08aeec1b887f278e7a8ab9d
 * Retrofit amendment 158:
