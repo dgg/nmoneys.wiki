@@ -1,3 +1,11 @@
+# 6.1.0.0
+2018/08/19 e5482bec892f33c2b262b6c7ba0238b82cce985f
+* Implement amendment 168:
+ * Change name of `PHP`
+ * Deprecate `VEF` adn introduce `VES`
+* Implement amendment 169 (a bit too early):
+ * Introduce `UYW`
+
 # 6.0.0.0
 2017/12/31 c3adbc07311830cbd3d1deb4afb2e0907e14167d
 * **Breaking change**: `.Allocate()` methods have moved from _NMoneys_ namespace to the _NMoneys.Allocations_ namespace as part of a general effort to improve the architecture of the library
