@@ -1,3 +1,7 @@
+# 6.1.2.0
+2021/12/03 4634edd009b2674eafea039376c739f3887d14c1
+* Merged [improved Currency.Round](https://github.com/dgg/nmoneys/pull/58) to improve rounding when allocating monetary quantities
+
 # 6.1.0.0
 2018/08/19 e5482bec892f33c2b262b6c7ba0238b82cce985f
 * Implement amendment 168:
