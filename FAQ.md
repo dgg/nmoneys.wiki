@@ -12,7 +12,7 @@ _NMoneys_ won't help you transform a monetary amount into another monetary amoun
 It could help you to represent those amounts correctly according to their currency, though.
 
 ## How about NMoneys.Exchange?
-_NMoneys.Exchange_ is deprecated and no longer will be published as a package. Its source code can be accessed and compiled in the `./archive` top-level folder of the repository.
+_NMoneys.Exchange_ is **archived** and will no longer be maintained or published as a package. Its source code can be accessed and compiled in the `./archive` top-level folder of the repository.
 
 ## My Money instance is not Displayed Correctly!
 This can be due to two reasons:
