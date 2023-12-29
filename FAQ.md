@@ -12,9 +12,7 @@ _NMoneys_ won't help you transform a monetary amount into another monetary amoun
 It could help you to represent those amounts correctly according to their currency, though.
 
 ## How about NMoneys.Exchange?
-_NMoneys.Exchange_ will help you to provide exchange operations to monetary quantities. It has several extensibility points that will help in terms of flexibility and accuracy.
-
-But _NMoneys.Exchange_ is NOT a currency exchange service, nor it provides updates rates, but you can use your favorite rate feed to provide current data to _NMoneys.Exchange_.
+_NMoneys.Exchange_ is deprecated and no longer will be published as a package. Its source code can be accessed and compiled in the `./archive` top-level folder of the repository.
 
 ## My Money instance is not Displayed Correctly!
 This can be due to two reasons:
