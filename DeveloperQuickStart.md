@@ -23,10 +23,6 @@ For [NuGet](http://nuget.org/) users, the [NMoneys package](http://nuget.org/Lis
 
 [![NuGet version](https://badge.fury.io/nu/nmoneys.svg)](https://www.nuget.org/packages/nmoneys)
 
-Older versions of the library are available from the [Bintray](https://bintray.com/danielgonnet/nMoneys/bin/view) and even older versions are available can be downloaded from [Google Code](http://code.google.com/p/nmoneys/downloads/list) (until it closes for good).
-
-For .NET developers that make use of Ruby tools, you are out of luck; the gem will no longer be updated.
-
 ## Strong naming
 I took the decision of not strong-naming any of the assemblies, as I think strong-naming causes more trouble than anything with NuGet.<br/>
 In quite a few years of .NET development I have been able to dodge the need to strong name my assemblies; I suggest you do the same. 
@@ -201,11 +197,19 @@ Of course a `Money` instance can be formatted in several ways:
 
 ``` csharp
 string s = tenEuro.ToString(); // default formatting "10,00 €"
+42.75m.Eur().AsQuantity(); // compact-parseable formatting "EUR 42.75"
 s = threeDollars.ToString("N"); // format applied to currency "3.00"
 s = threeDollars.ToString(CultureInfo.GetCultureInfo("es-ES")); // format provider used "3,00 €", better suited for countries with same currency and different number formatting
 s = threeDollars.Format("{1} {0:00.00}"); // formatting with placeholders for currency symbol and amount "$ 03.00"
 s = new Money(1500, Currency.Eur).Format("{1} {0:#,#.00}"); // rich formatting "€ 1.500,00"
 ```
+
+### Parsing
+```csharp
+string quantity = "EUR 42.75";
+Money parsed = Money.Parse(quantity); // 42,75 €
+```
+
 
 ### Extensions
 Extension methods are provided as shortcuts for creation of money and currency instances:
