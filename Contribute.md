@@ -2,7 +2,7 @@
 
 Many people can do many things for NMoneys. Indeed, one does not have to be a .NET developer to contribute to the project.
 
-## I am a .NET developer ##
+## I am a .NET developer
 In that case you are more than welcome to sneak around the code and find issues. Of course, everything is more fun if you submit patches to solve those issues, but letting us know what the problem is will get everyone a long way.
 
 You might as well have nice features that you want to get implemented. In that case you have basically two options:
@@ -12,6 +12,7 @@ You might as well have nice features that you want to get implemented. In that c
 The preferred way of contributing is using [pull requests](https://help.github.com/articles/using-pull-requests/).
 
 ## I am not a .NET developer
-As we mentioned you need not to be a developer to contribute. The main source of information is an almost-human-readable XML file that contains the configuration for each and every of the currencies in the ISO 4217 Standard. Native names can be misspelled, symbols might be wrong, number of significant digits might be less or more, etc.
+Since version 7.0 the source of currency information has been moved from XML to code annotations.
+Although they may not be particularly difficult to read, the pull-request process may be daunting for a non-developer and that is OK.
 
-As a matter of fact, the correctness and completeness of that XML is what will make a difference for the success of the library, so people that know about localization and formatting of "exotic" currencies are highly encouraged to contribute.
+[Creating an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue) and pointing out where the error  is equally valid.
