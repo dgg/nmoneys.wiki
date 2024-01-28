@@ -50,5 +50,3 @@ XAML serialization is not supported as, either I do not have enough kwnoledge to
 Third party serialization models are left out of the library as I do not wish to take any non-framework dependency on the library. See [Third-Party Serialization](ThirdPartySerialization.md) for supported libraries.
 
 `ISerializable` model is supported to handle the requirements. If that means that most people can't use the library, we can reconsider that support.
-
-https://github.com/dgg/nmoneys/blob/6b51e2d3686d1bf7810d26b195dc856408e1150e/src/NMoneys/Currency.Comparisons.cs#L9-L20
