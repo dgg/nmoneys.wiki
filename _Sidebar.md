@@ -1,5 +1,5 @@
 * [[⌂ Home|Home]]
-* [[⌨ Developer Quickstart|DeveloperQuickstart]]
+* [[⌨ Developer Quick-Start|DeveloperQuickstart]]
 * [[🫵 Contribute|Contribute]]
 * [[︖ FAQ|FAQ]]
 * [[⇄ Serialization|Serialization]]
