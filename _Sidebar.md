@@ -1,8 +1,9 @@
 * [[⌂ Home|Home]]
 * [[⌨ Developer Quick-Start|DeveloperQuickstart]]
 * [[🫵 Contribute|Contribute]]
-* [[︖ FAQ|FAQ]]
 * [[⇄ Serialization|Serialization]]
+* [[︖ FAQ|FAQ]]
+
 ---
 * ~[[Exchange]]~
 * ~[[Exchange Quickstart|ExchangeQuickstart]]~
