@@ -1,52 +1,54 @@
-# Serialization Considerations #
+# Serialization Considerations
 
 <blockquote> 
 <strong>NOTE</strong>: 
 
-All sorts of custom serialization has been removed from the _netstandard_ library.
+All sorts of custom serialization has been removed from the _netstandard_ library and _v7_ takes a very different approach to serialization.
 
-Everything below refers only to the _net_ framework library.
+Everything below refers only to the _v7 .NET_ library.
 </blockquote>
 
-## Objectives ##
-As much as possible, we want both `Currency` and `Money` to be serialized. I definitely see scenarios where I serialize those objects, therefore I add support for serialization.
+## Objectives
+Serialization (it's customization or even support) is no longer considered a major feature to be provided by the library.<br/>
+Therefore, all serialization-related code has been removed in _v7_.
 
-`Currency` needs to become as close to a singleton as possible. We do so for a number of reasons:
-  * Equality is evaluated only over the iso code, assuming all instances are created though the provided creation methods
-  * We want ot avoid having two instances of the same currency with different data just because one of them comes from a serialized instance of a previous version of the library
+ˋCurrencyˋ instances and their singleton-like shape should not be serialized. Use ˋCurrencyIsoCodeˋ instead.
 
+ˋMoneyˋ is not really meant for general out-of-the-box serialization.<br/>
+Serializers/Converters has been provided for "popular" third-party libraries (_Newtonsoft.Json_, _MongoDb.Bson_) and modern first-parties (_System.Text.Json_) and other options are provided when no customization is possible.
 
-Another goal is store a little information needed in the serialized data. Just enough to be able to rehydrate a `Currency` and `Money` instance with the data and behavior of the current version of the deserializer library.
-For a `Currency` object that is the ISO code and for a `Money` object is the currency and the amount.
+## Code vs. binaries
 
-## Options ##
-Serialization is a delicate and complex subject.
-On one hand there are several (multiple) serialization models to be considered:
-  * Binary serialization
-  * SOAP serialization
-  * XML serialization
-  * XAML serialization
-  * Data Contract serialization
-  * Data Contract JSON serialization
-  * Simple JSON serialization
-  * Third party serialization models (Json.Net, ...)
+Third party serialization used to be included as source code in _content_ Nuget packages.
 
-On the other hand each serialization model comes with a set of requirements in terms of code security. For example, to fully control binary (and other models) serialization, _ISerializable_ is the way to go. But it is not supported in _Partial Trust_ environments.
+The move of stop supporting _content_ folders, replacing it with the different _contentFiles_ was, in my opinion, a mistake, defeating the purpose of such kind of packages (packages that add source code files to your project for you to tweak).
 
-I do not have enough user base with sufficient different usage scenarios to make a more informed choices, so I will take some default decisions that can be changed if we found they collide with the usage of most people.
+I will no longer provide third(first)-party Serialization Nuget pacakges. Instead, code can be copied and pasted (and modified at will) from this Wiki or directly from code in _src/NMoneys.Serialization_.
 
-## Decisions
-In this version I am commited to support fully customized:
-  * binary
-  * xml
-  * data contract (XML and Json) serialization
+## Serialization is difficult/impossible to modify
 
-SOAP serialization is left out as it's deprecated.
+Some serialization frameworks expect the types serialized to support the customizations needed for serializatation and make it very difficult (or impossible) to change the information being sent or read.
 
-XAML serialization is not supported as, either I do not have enough kwnoledge to meet my requirements or they are not possible to meet with the current version of the language.
+That's not a great feature, but there is little that _NMoneys_ can do in that regards, except provide serialization-friendly types (surrogates) that can be easily converted back and forth ˋMoneyˋ and can be used in those DTOs that will be serialized and de-serialized:
+ * ˋMonetaryQuantityˋ: a plain-old class with getters and setters. 
+ * ˋMonetaryRecordˋ: a record.
 
-"Simple" json serialization (`JavaScriptSerializer`) is left out because there are better (and faster) alternatives for serialzing to JSON.
+## Serialization can be customized
+If you are serializing ˋMoneyˋ with one of the "supported" libraries, just copy and paste the blueprint code in your solution and configure the library to use the serializer/converter.
 
-Third party serialization models are left out of the library as I do not wish to take any non-framework dependency on the library. See [Third-Party Serialization](ThirdPartySerialization.md) for supported libraries.
+If your library is not supported you can use one of the surrogate types (ˋMonetaryQuantityˋ or ˋMonetaryRecordˋ) in your DTOs.
+ 
+### System.Text.Json
 
-`ISerializable` model is supported to handle the requirements. If that means that most people can't use the library, we can reconsider that support.
+### Newtonsoft.Json
+
+### MongoDb.Bson
+
+# Persistence
+
+Persistence of ˋMoneyˋ instances to storage (database, files, ...) can be considered like one particular case of serialization. 
+
+For that particular case we recommend using either custom Json serialization of one of the supported libraries or the more compact value representation of the ˋMoney.AsQuantity()ˋ method and its ˋMoney.Parse()ˋ counterpart.
+
+## EntityFrameworkCore
+A couple of custom value converters have been included for EF Core prior to v8. 
